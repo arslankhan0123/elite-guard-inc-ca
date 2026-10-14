@@ -1,11 +1,9 @@
-New Contact Inquiry
+NEW CONTACT INQUIRY — ELITE GUARD INC.
 
 Name: {{ $contact->name }}
 Email: {{ $contact->email }}
-Phone: {{ $contact->phone }}
-Subject: {{ $contact->subject ?? 'N/A' }}
+Phone: {{ $contact->phone ?: 'Not provided' }}
+Subject: {{ $contact->subject ?: 'Not provided' }}
 
 Message:
-"{{ $contact->message }}"
-
-This email was sent from the contact form on True North Build.
+{{ $contact->message }}

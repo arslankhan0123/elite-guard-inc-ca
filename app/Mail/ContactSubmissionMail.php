@@ -29,7 +29,7 @@ class ContactSubmissionMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Contact Form Submission: ' . ($this->contact->subject ?? 'No Subject'),
+            subject: 'New Contact Inquiry: ' . ($this->contact->subject ?? 'No Subject'),
             replyTo: [
                 new \Illuminate\Mail\Mailables\Address($this->contact->email, $this->contact->name),
             ],

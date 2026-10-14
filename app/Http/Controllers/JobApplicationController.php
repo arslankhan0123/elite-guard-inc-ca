@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\JobApplication;
+use App\Mail\JobApplicationSubmissionMail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class JobApplicationController extends Controller
 {
@@ -27,7 +30,7 @@ class JobApplicationController extends Controller
             $cvPath = 'uploads/resumes/' . $name;
         }
 
-        JobApplication::create([
+        $application = JobApplication::create([
             'career_id' => $validated['career_id'],
             'name' => $validated['name'],
             'email' => $validated['email'],
@@ -35,6 +38,12 @@ class JobApplicationController extends Controller
             'cv_path' => $cvPath,
             'message' => $validated['message'] ?? null,
         ]);
+
+        try {
+            Mail::to('services@eliteguardinc.ca')->send(new JobApplicationSubmissionMail($application));
+        } catch (\Throwable $e) {
+            Log::error('Job application notification email failed: ' . $e->getMessage());
+        }
 
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json([
