@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Quote;
+use App\Mail\QuoteSubmissionMail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 
 class QuoteController extends Controller
@@ -37,7 +40,14 @@ class QuoteController extends Controller
             if (empty($data['property_type'])) {
                 $data['property_type'] = $data['business_line'] ?? 'service_request';
             }
-            Quote::create($data);
+            $quote = Quote::create($data);
+
+            try {
+                Mail::to('services@eliteguardinc.ca')->send(new QuoteSubmissionMail($quote));
+            } catch (\Throwable $e) {
+                Log::error('Quote notification email failed: ' . $e->getMessage());
+            }
+
             return response()->json([
                 'status' => 'success',
                 'message' => 'Your quote request has been sent successfully!'

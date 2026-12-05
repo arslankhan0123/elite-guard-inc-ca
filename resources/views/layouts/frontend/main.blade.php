@@ -4,11 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>@yield('title', 'Home')</title>
-  <meta name="description" content="">
+  <title>@yield('title', 'Security Guard Services Calgary | Elite Guard Inc.')</title>
+  <meta name="description" content="Trained security guards, mobile patrol, fire watch and event security in Calgary. Call Elite Guard Inc. for a free quote.">
   <meta name="keywords" content="">
-
-  <meta name="robots" content="noindex, nofollow">
 
   <!-- Favicons -->
   <link href="{{asset('frontend/assets/img/logo.png')}}" rel="icon" type="image/png">
@@ -24,6 +22,7 @@
   <!-- Vendor CSS Files -->
   <link href="{{asset('frontend/assets/css/bootstrap.min.css')}}" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="{{asset('frontend/assets/css/aos.css')}}" rel="stylesheet">
   <link href="{{asset('frontend/assets/css/swiper-bundle.min.css')}}" rel="stylesheet">
   <link href="{{asset('frontend/assets/css/glightbox.min.css')}}" rel="stylesheet">
@@ -32,6 +31,34 @@
 
   <!-- Main CSS File -->
   <link href="{{asset('frontend/assets/css/main.css')}}" rel="stylesheet">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18490221472"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'AW-18490221472');
+  </script>
+  <!-- Event snippet for Contact conversion page In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+  <script>
+    function gtag_report_conversion(url) {
+      var callback = function() {
+        if (typeof(url) != 'undefined') {
+          window.location = url;
+        }
+      };
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18490221472/FXt2CLuVsZEdEKDH6fBE',
+        'event_callback': callback
+      });
+      return false;
+    }
+  </script>
 
   <!-- =======================================================
   * Template Name: Clarity
@@ -68,7 +95,6 @@
   <!-- Vendor JS Files -->
   <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
   <script src="{{asset('frontend/assets/js/bootstrap.bundle.min.js')}}"></script>
-  <script src="{{asset('frontend/assets/js/validate.js')}}"></script>
   <!-- <script src="assets/js/aos/aos.js"></script> -->
   <!-- <script src="https://bootstrapmade.com/content/vendors/php-email-form/validate.js"></script> -->
   <script src="https://bootstrapmade.com/content/vendors/aos/aos.js"></script>
@@ -86,6 +112,9 @@
     integrity="sha512-d9sL6GJLXn6fInD1+TVXhTcQOsmxeHfmHAvwGDIxp5TO+uo1fiWW7mHomMj4MLRlCsJDTqXzWLHJFFlPCEIj/A=="
     data-cf-beacon='{"version":"2024.11.0","token":"68c5ca450bae485a842ff76066d69420"}'
     crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+  @stack('scripts')
 </body>
 
 </html>

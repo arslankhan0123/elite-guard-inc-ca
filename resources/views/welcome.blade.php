@@ -17,136 +17,572 @@
     </div>
   @endif
   <!-- Hero Section -->
-  <section id="hero" class="hero section">
+  <style>
+    /* Transparent Header for Home Page */
+    #header {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
 
+    #header.scrolled {
+      background-color: rgba(15, 23, 42, 0.95) !important;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .welcome-hero {
+      position: relative;
+      margin-top: -120px;
+      /* Pull banner under header */
+      padding: 220px 0 60px 0;
+      /* Add padding to push text down */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .welcome-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.75) 100%);
+      z-index: 1;
+    }
+
+    .welcome-hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .wh-top-title {
+      color: #d4af37;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .wh-main-title {
+      color: #ffffff;
+      font-size: 75px;
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+
+    .wh-main-title .gold-text {
+      color: #d4af37;
+    }
+
+    .wh-desc {
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 100%;
+      margin-bottom: 25px;
+      font-weight: 500;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .wh-buttons {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+    }
+
+    .wh-btn-quote {
+      background-color: #d4af37;
+      color: #111;
+      font-weight: 800;
+      padding: 15px 35px;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 15px;
+      transition: all 0.3s;
+      border: 2px solid #d4af37;
+    }
+
+    .wh-btn-quote:hover {
+      background-color: #b8860b;
+      color: #fff;
+      border-color: #b8860b;
+    }
+
+    .wh-btn-phone {
+      background-color: transparent;
+      color: #ffffff;
+      padding: 10px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s;
+    }
+
+    .wh-btn-phone:hover {
+      border-color: #d4af37;
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .wh-btn-phone i {
+      font-size: 24px;
+    }
+
+    .wh-phone-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wh-phone-text .number {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .wh-phone-text .label {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .wh-features {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .wh-feature-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .wh-feature-icon-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+    }
+
+    .wh-feature-icon-wrapper::before {
+      content: '';
+      position: absolute;
+      width: 35px;
+      height: 35px;
+      background-color: #d4af37;
+      border-radius: 4px;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(10deg);
+    }
+
+    .wh-feature-icon {
+      font-size: 32px;
+      color: #111;
+      z-index: 2;
+      position: relative;
+    }
+
+    .wh-feature-text {
+      font-weight: 800;
+      color: #ffffff;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .wh-feature-divider {
+      width: 1px;
+      height: 40px;
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    @media (max-width: 991px) {
+      .wh-main-title {
+        font-size: 55px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .wh-main-title {
+        font-size: 40px;
+      }
+
+      .wh-features {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .wh-feature-item {
+        flex-direction: row;
+        text-align: left;
+      }
+
+      .wh-feature-divider {
+        display: none;
+      }
+
+      .welcome-hero::before {
+        background: rgba(15, 23, 42, 0.9);
+      }
+    }
+  </style>
+
+  <section id="home" class="welcome-hero" style="background-image: url('{{ asset('frontend/images/29.jpg') }}');">
     <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
-          <div class="hero-content">
-            <h1>SECURITY YOU CAN TRUST</h1>
-            <p>Elite Guard Inc. provides professional, technology-supported security for businesses, properties and
-              communities. We combine trained personnel, mobile patrols, responsive supervision and digital reporting to
-              deliver dependable protection and greater accountability.</p>
-            <div class="hero-buttons">
-              <a href="{{ route('home') }}#contact" class="btn btn-primary">Get Started</a>
-              <a href="{{ route('home') }}#services" class="btn btn-outline">Our Services</a>
+      <div class="row">
+        <div class="col-lg-12">
+
+          <div class="wh-top-title" data-aos="fade-up">PROFESSIONAL SECURITY SOLUTIONS</div>
+
+          <h1 class="wh-main-title" data-aos="fade-up" data-aos-delay="100">
+            SAFER PEOPLE
+            <span class="gold-text">STRONGER</span>
+            COMMUNITIES
+          </h1>
+
+          <p class="wh-desc" data-aos="fade-up" data-aos-delay="200">
+            Elite Guard Inc. provides reliable and professional security solutions for businesses, properties and
+            communities across Calgary and surrounding areas.
+          </p>
+
+          <div class="wh-buttons" data-aos="fade-up" data-aos-delay="300">
+            <a href="{{ route('quote') }}" class="wh-btn-quote">
+              REQUEST A QUOTE <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="tel:+14038307772" onclick="return gtag_report_conversion('tel:+14038307772');" class="wh-btn-phone">
+              <i class="fa-solid fa-phone-volume"></i>
+              <div class="wh-phone-text">
+                <span class="number">403.830.7772</span>
+                <span class="label">OFFICE LINE</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="wh-features" data-aos="fade-up" data-aos-delay="400">
+            <div class="wh-feature-item" data-aos="zoom-in" data-aos-delay="500">
+              <div class="wh-feature-icon-wrapper">
+                <i class="fa-solid fa-users wh-feature-icon"></i>
+              </div>
+              <div class="wh-feature-text">People<br>Protected</div>
             </div>
-            <div class="hero-stats">
-              <div class="stat-item">
-                <span class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="150"
-                  data-purecounter-duration="1"></span>
-                <span class="stat-label">Projects Completed</span>
+            <div class="wh-feature-divider d-none d-md-block"></div>
+            <div class="wh-feature-item" data-aos="zoom-in" data-aos-delay="600">
+              <div class="wh-feature-icon-wrapper">
+                <i class="fa-solid fa-city wh-feature-icon"></i>
               </div>
-              <div class="stat-item">
-                <span class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="95"
-                  data-purecounter-duration="1"></span>
-                <span class="stat-label">Client Satisfaction</span>
+              <div class="wh-feature-text">Properties<br>Secured</div>
+            </div>
+            <div class="wh-feature-divider d-none d-md-block"></div>
+            <div class="wh-feature-item" data-aos="zoom-in" data-aos-delay="700">
+              <div class="wh-feature-icon-wrapper">
+                <i class="fa-solid fa-handshake-angle wh-feature-icon"></i>
               </div>
-              <div class="stat-item">
-                <span class="stat-number purecounter" data-purecounter-start="0" data-purecounter-end="24"
-                  data-purecounter-duration="1"></span>
-                <span class="stat-label">Team Members</span>
-              </div>
+              <div class="wh-feature-text">Communities<br>Stronger</div>
             </div>
           </div>
-        </div>
-        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-          <div class="hero-visual">
-            <div class="hero-image">
-              <img src="{{ asset('frontend/images/4.jpeg') }}" alt="Digital Agency Hero" class="img-fluid">
-              <!-- <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/misc/misc-16.webp"
-                            alt="Digital Agency Hero" class="img-fluid"> -->
-            </div>
-          </div>
+
         </div>
       </div>
     </div>
-
-    <div class="hero-bg-elements">
-      <div class="bg-shape shape-1"></div>
-      <div class="bg-shape shape-2"></div>
-      <div class="bg-particles"></div>
-    </div>
-
   </section><!-- /Hero Section -->
 
   <!-- About Section -->
+  <style>
+    /* About Us Sections on Home Page */
+    .about-hero-container {
+      display: flex;
+      flex-wrap: wrap;
+      position: relative;
+      background: #fff;
+      min-height: 550px;
+      border-bottom: 1px solid #ebebeb;
+    }
+
+    .about-hero-left {
+      padding: 80px 5% 80px 8%;
+      position: relative;
+      z-index: 2;
+      background: #fff;
+    }
+
+    .about-hero-right {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      overflow: hidden;
+    }
+
+    .hero-img-slanted {
+      position: absolute;
+      inset: 0;
+      margin-left: 8px;
+      background: url('{{ asset('frontend/images/28.jpg') }}') no-repeat center/cover;
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    .hero-gold-line {
+      position: absolute;
+      inset: 0;
+      background: #d4af37;
+      clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    /* Mission Vision Values */
+    .mvv-section {
+      background: #f8f9fa;
+      padding: 80px 0;
+      border-bottom: 1px solid #ebebeb;
+    }
+
+    .mvv-icon {
+      width: 70px;
+      height: 70px;
+      background: #faeac4;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .mvv-icon i {
+      font-size: 30px;
+      color: #111;
+    }
+
+    .mvv-col {
+      padding: 0 20px;
+    }
+
+    .mvv-col:not(:last-child) {
+      border-right: 1px solid #ebebeb;
+    }
+
+    /* Our People Section */
+    .people-img-col {
+      min-height: 500px;
+      background: url('{{ asset('frontend/images/5.jpeg') }}') no-repeat center/cover;
+      position: relative;
+      clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+    }
+
+    /* Licensed Section */
+    .licensed-section {
+      background: #fdfbf7;
+      padding: 60px 0;
+    }
+
+    @media (max-width: 991.98px) {
+      .about-hero-right {
+        position: relative;
+        height: 400px;
+        width: 100%;
+      }
+
+      .hero-img-slanted,
+      .hero-gold-line {
+        clip-path: none;
+        margin-left: 0;
+        border-top: 8px solid #d4af37;
+      }
+
+      .mvv-col:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid #ebebeb;
+        padding-bottom: 30px;
+        margin-bottom: 30px;
+      }
+
+      .people-img-col {
+        clip-path: none;
+      }
+    }
+  </style>
+
   <!-- About Section -->
-  <section id="about" class="about section">
-
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-      <div class="row gy-5 align-items-center mb-5">
-
-        <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
-          <div class="content">
-            <h6 class="subtitle">Protection Built Around You</h6>
-            <h2>Dependable Protection & Greater Accountability</h2>
-            <p>
-              Elite Guard Inc. provides professional, technology-supported security for businesses, properties and
-              communities. We combine trained personnel, mobile patrols, responsive supervision and digital reporting to
-              deliver dependable protection and greater accountability.
-            </p>
-
-            <div class="row gy-3 mb-4 mt-2">
-              <div class="col-sm-6">
-                <div class="mission-box"
-                  style="background: #f8fafc; padding: 20px; border-radius: 12px; height: 100%; border-left: 4px solid #34A853; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
-                  <h5 style="font-weight: 700; color: #002524; margin-bottom: 8px; font-size: 14px;">24/7 SECURITY</h5>
-                  <p style="color: #475569; font-size: 12px; line-height: 1.5; margin: 0;">
-                    Around-the-clock coverage and response
-                  </p>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="values-box"
-                  style="background: #f8fafc; padding: 20px; border-radius: 12px; height: 100%; border-left: 4px solid #34A853; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
-                  <h5 style="font-weight: 700; color: #002524; margin-bottom: 8px; font-size: 14px;">PROFESSIONAL GUARDS
-                  </h5>
-                  <p style="color: #475569; font-size: 12px; line-height: 1.5; margin: 0;">
-                    Trained, uniformed and site-focused
-                  </p>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="mission-box"
-                  style="background: #f8fafc; padding: 20px; border-radius: 12px; height: 100%; border-left: 4px solid #34A853; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
-                  <h5 style="font-weight: 700; color: #002524; margin-bottom: 8px; font-size: 14px;">MOBILE PATROL</h5>
-                  <p style="color: #475569; font-size: 12px; line-height: 1.5; margin: 0;">
-                    Visible deterrence and mobile response
-                  </p>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="values-box"
-                  style="background: #f8fafc; padding: 20px; border-radius: 12px; height: 100%; border-left: 4px solid #34A853; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
-                  <h5 style="font-weight: 700; color: #002524; margin-bottom: 8px; font-size: 14px;">SMART REPORTING</h5>
-                  <p style="color: #475569; font-size: 12px; line-height: 1.5; margin: 0;">
-                    Digital patrol verification and reporting
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <a href="{{ route('home') }}#contact" class="btn btn-primary"
-              style="border-radius: 30px; padding: 12px 35px;">Contact</a>
-          </div>
+  <section id="about" class="about section p-0">
+    <div class="about-hero-container">
+      <div class="col-lg-5 col-12 d-flex flex-column justify-content-center about-hero-left">
+        <h4
+          style="color: #d4af37; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">
+          OUR COMPANY</h4>
+        <h1
+          style="font-size: 42px; font-weight: 900; color: #111; margin-bottom: 25px; line-height: 1.1; text-transform: uppercase;">
+          BUILT ON TRUST.<br>DRIVEN BY PURPOSE.</h1>
+        <p style="color: #555; font-size: 15px; line-height: 1.6; margin-bottom: 20px;">
+          Elite Guard Inc. is a Calgary-based security company providing reliable and professional security services for
+          commercial, residential, construction and event properties. We combine trained personnel, mobile patrols,
+          responsive supervision and modern technology to deliver dependable protection and greater accountability.
+        </p>
+        <p style="color: #555; font-size: 15px; line-height: 1.6; margin-bottom: 30px;">
+          Our focus is simple &mdash; to understand your unique needs and provide customized security solutions that help
+          reduce risk, enhance safety and create peace of mind.
+        </p>
+        <div>
+          <a href="{{ route('contact') ?? '#' }}" class="btn-gold"
+            style="display: inline-block; padding: 12px 30px; font-weight: 800; font-size: 14px; text-transform: uppercase;">CONTACT
+            US <i class="fa-solid fa-arrow-right ms-2"></i></a>
         </div>
-
-        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
-          <div class="image-composition position-relative">
-            <div class="image-main"
-              style="border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.1);">
-              <img src="{{ asset('frontend/images/5.jpeg') }}" alt="Elite Guard Team" class="img-fluid" loading="lazy"
-                style="width: 100%; object-fit: cover;">
-            </div>
-          </div>
-        </div>
-
       </div>
 
+      <div class="col-lg-7 col-12 about-hero-right">
+        <div class="hero-gold-line"></div>
+        <div class="hero-img-slanted"></div>
+      </div>
     </div>
 
+    <section class="mvv-section">
+      <div class="container">
+        <div class="row text-center g-4">
+          <div class="col-md-4 mvv-col">
+            <div class="mvv-icon">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <h3 style="font-size: 18px; font-weight: 800; text-transform: uppercase; margin-bottom: 15px; color: #111;">
+              OUR MISSION</h3>
+            <p style="color: #666; font-size: 14px;">To deliver reliable, professional security services that protect
+              people, property and communities.</p>
+          </div>
+
+          <div class="col-md-4 mvv-col">
+            <div class="mvv-icon">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <h3 style="font-size: 18px; font-weight: 800; text-transform: uppercase; margin-bottom: 15px; color: #111;">
+              OUR VISION</h3>
+            <p style="color: #666; font-size: 14px;">To be a leading security company recognized for trust, innovation and
+              exceptional service.</p>
+          </div>
+
+          <div class="col-md-4 mvv-col">
+            <div class="mvv-icon">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <h3 style="font-size: 18px; font-weight: 800; text-transform: uppercase; margin-bottom: 15px; color: #111;">
+              OUR VALUES</h3>
+            <div class="d-flex justify-content-center flex-wrap gap-3 mt-3">
+              <div class="text-center">
+                <i class="fa-solid fa-shield-halved" style="font-size: 20px; color: #111; margin-bottom: 5px;"></i>
+                <div style="font-size: 10px; font-weight: 600; color: #111;">Integrity</div>
+              </div>
+              <div class="text-center">
+                <i class="fa-solid fa-handshake" style="font-size: 20px; color: #111; margin-bottom: 5px;"></i>
+                <div style="font-size: 10px; font-weight: 600; color: #111;">Professionalism</div>
+              </div>
+              <div class="text-center">
+                <i class="fa-solid fa-user-group" style="font-size: 20px; color: #111; margin-bottom: 5px;"></i>
+                <div style="font-size: 10px; font-weight: 600; color: #111;">Client Focus</div>
+              </div>
+              <div class="text-center">
+                <i class="fa-solid fa-gear" style="font-size: 20px; color: #111; margin-bottom: 5px;"></i>
+                <div style="font-size: 10px; font-weight: 600; color: #111;">Accountability</div>
+              </div>
+              <div class="text-center">
+                <i class="fa-solid fa-chart-line" style="font-size: 20px; color: #111; margin-bottom: 5px;"></i>
+                <div style="font-size: 10px; font-weight: 600; color: #111;">Teamwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: #fff; padding: 0;">
+      <div class="container-fluid p-0">
+        <div class="row g-0">
+          <div class="col-lg-6 people-img-col"></div>
+          <div class="col-lg-6 d-flex flex-column justify-content-center"
+            style="padding: 60px 8% 60px 5%; background: #fff;">
+            <h4
+              style="color: #d4af37; font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">
+              OUR PEOPLE</h4>
+            <h2 style="font-size: 32px; font-weight: 900; color: #111; margin-bottom: 20px; text-transform: uppercase;">
+              TRAINED. PROFESSIONAL. RELIABLE.</h2>
+            <p style="color: #555; font-size: 15px; line-height: 1.6; margin-bottom: 30px;">
+              Our team is made up of trained, uniformed professionals who take pride in delivering high-quality service.
+              Through continuous training, clear communication and strong supervision, we ensure our personnel are
+              prepared to handle a wide range of situations with professionalism and care.
+            </p>
+
+            <div class="d-flex flex-wrap gap-4 mt-2">
+              <div class="d-flex align-items-center gap-3">
+                <div
+                  style="width: 45px; height: 45px; background: #faeac4; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <i class="fa-solid fa-user-check" style="font-size: 18px; color: #111;"></i>
+                </div>
+                <div style="font-size: 12px; font-weight: 700; line-height: 1.2; color: #111;">Trained &
+                  Vetted<br>Professionals</div>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <div
+                  style="width: 45px; height: 45px; background: #faeac4; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <i class="fa-solid fa-shield-halved" style="font-size: 18px; color: #111;"></i>
+                </div>
+                <div style="font-size: 12px; font-weight: 700; line-height: 1.2; color: #111;">Ongoing Training<br>&
+                  Supervision</div>
+              </div>
+
+              <div class="d-flex align-items-center gap-3">
+                <div
+                  style="width: 45px; height: 45px; background: #faeac4; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  <i class="fa-solid fa-heart" style="font-size: 18px; color: #111;"></i>
+                </div>
+                <div style="font-size: 12px; font-weight: 700; line-height: 1.2; color: #111;">Committed to<br>Client
+                  Safety</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="licensed-section">
+      <div class="container text-center">
+        <h3 style="font-size: 20px; font-weight: 900; text-transform: uppercase; margin-bottom: 40px; color: #111;">FULLY
+          LICENSED. FULLY INSURED. FULLY COMMITTED.</h3>
+        <div class="row justify-content-center g-4">
+          <div class="col-md-4 d-flex justify-content-center justify-content-md-start align-items-center gap-3">
+            <i class="fa-solid fa-file-contract" style="font-size: 32px; color: #111;"></i>
+            <div class="text-start">
+              <div style="font-size: 14px; font-weight: 800; color: #111;">Licensed Security Agency</div>
+              <div style="font-size: 12px; color: #666;">Compliant with Alberta regulations</div>
+            </div>
+          </div>
+          <div class="col-md-4 d-flex justify-content-center justify-content-md-start align-items-center gap-3">
+            <i class="fa-solid fa-shield-halved" style="font-size: 32px; color: #111;"></i>
+            <div class="text-start">
+              <div style="font-size: 14px; font-weight: 800; color: #111;">Comprehensive Liability Insurance</div>
+              <div style="font-size: 12px; color: #666;">Your security, our responsibility</div>
+            </div>
+          </div>
+          <div class="col-md-4 d-flex justify-content-center justify-content-md-start align-items-center gap-3">
+            <i class="fa-solid fa-users-rectangle" style="font-size: 32px; color: #111;"></i>
+            <div class="text-start">
+              <div style="font-size: 14px; font-weight: 800; color: #111;">WCB Coverage</div>
+              <div style="font-size: 12px; color: #666;">Protection for our team and your property</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </section><!-- /About Section -->
 
   <!-- Services Section -->
@@ -161,24 +597,117 @@
 
     <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-      <div class="row gy-4 mb-5">
-        @forelse($services as $service)
-          <div class="col-md-6">
-            <div style="border-left: 3px solid #d4af37; padding-left: 15px; height: 100%;">
-              <a href="{{ route('services.details', $service->id) }}" style="text-decoration: none;">
-                <h5 style="font-weight: 700; color: #fff; font-size: 16px; margin-bottom: 5px; transition: color 0.3s;"
-                  onmouseover="this.style.color='#d4af37'" onmouseout="this.style.color='#fff'">{{ $service->name }}</h5>
+      <style>
+        .service-slide-card {
+          background: #111;
+          border-radius: 8px;
+          overflow: hidden;
+          height: 100%;
+          border: 1px solid rgba(255, 255, 255, 0.05);
+          transition: transform 0.3s;
+        }
+
+        .service-slide-card:hover {
+          transform: translateY(-5px);
+          border-color: #d4af37;
+        }
+
+        .service-slide-img {
+          height: 220px;
+          width: 100%;
+          object-fit: cover;
+        }
+
+        .service-slide-content {
+          padding: 20px;
+        }
+
+        .service-slide-content h5 {
+          font-weight: 700;
+          color: #fff;
+          font-size: 18px;
+          margin-bottom: 10px;
+          transition: color 0.3s;
+        }
+
+        .service-slide-card:hover .service-slide-content h5 {
+          color: #d4af37;
+        }
+
+        .service-slide-content p {
+          color: #94a3b8;
+          font-size: 14px;
+          margin-bottom: 0;
+          line-height: 1.5;
+        }
+
+        .services-slider .swiper-pagination {
+          position: relative;
+          margin-top: 30px;
+        }
+
+        .services-slider .swiper-pagination-bullet {
+          background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .services-slider .swiper-pagination-bullet-active {
+          background-color: #d4af37;
+        }
+      </style>
+
+      <div class="services-slider swiper init-swiper mb-5">
+        <script type="application/json" class="swiper-config">
+                                                  {
+                                                    "loop": true,
+                                                    "speed": 600,
+                                                    "autoplay": {
+                                                      "delay": 5000
+                                                    },
+                                                    "slidesPerView": 1,
+                                                    "spaceBetween": 20,
+                                                    "pagination": {
+                                                      "el": ".swiper-pagination",
+                                                      "type": "bullets",
+                                                      "clickable": true
+                                                    },
+                                                    "breakpoints": {
+                                                      "768": {
+                                                        "slidesPerView": 2,
+                                                        "spaceBetween": 30
+                                                      },
+                                                      "1200": {
+                                                        "slidesPerView": 4,
+                                                        "spaceBetween": 30
+                                                      }
+                                                    }
+                                                  }
+                                                </script>
+        <div class="swiper-wrapper">
+          @forelse($services as $service)
+            @php
+              $imagePath = $service->feature_image ? asset($service->feature_image) : asset('frontend/images/3.jpeg');
+            @endphp
+            <div class="swiper-slide" style="height: auto;">
+              <a href="{{ route('services.details', $service->id) }}"
+                style="text-decoration: none; display: block; height: 100%;">
+                <div class="service-slide-card">
+                  <img src="{{ $imagePath }}" alt="{{ $service->name }}" class="service-slide-img" loading="lazy">
+                  <div class="service-slide-content">
+                    <h5>{{ $service->name }}</h5>
+                    <p>
+                      {{ $service->short_description ?? Str::limit(strip_tags($service->long_description), 80) }}
+                    </p>
+                  </div>
+                </div>
               </a>
-              <p style="color: #94a3b8; font-size: 14px; margin-bottom: 0;">
-                {{ $service->short_description ?? Str::limit(strip_tags($service->long_description), 100) }}
-              </p>
             </div>
-          </div>
-        @empty
-          <div class="col-12 text-center">
-            <p class="text-white">No services found.</p>
-          </div>
-        @endforelse
+          @empty
+            <div class="col-12 text-center">
+              <p class="text-white">No services found.</p>
+            </div>
+          @endforelse
+        </div>
+        <div class="swiper-pagination"></div>
       </div>
 
       <hr style="border-color: #ddd; margin: 40px 0;">
@@ -246,114 +775,281 @@
 
   </section><!-- /Services Section -->
 
-  <!-- Portfolio Section -->
-  <!-- <section id="portfolio" class="portfolio section">
 
-                          <div class="container section-title" data-aos="fade-up">
-                            <h2>Services Gallery</h2>
-                            <p>At Elite Guard Inc., we offer a wide range of security services to protect your property, people, and assets. Our team comprises highly trained, licensed security officers who bring extensive experience in security management and risk mitigation. We utilize advanced technologies and proven industry practices to offer superior protection.</p>
-                          </div>
 
-                          <div class="container" data-aos="fade-up" data-aos-delay="100">
+  <style>
+    .clients-new {
+      background: #fafafa;
+      padding: 80px 0;
+      border-top: 1px solid #ebebeb;
+      border-bottom: 1px solid #ebebeb;
+    }
 
-                            <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-                              <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="200">
-                                <li data-filter="*" class="filter-active">All Services</li>
-                                @foreach($categories as $category)
-                                  <li data-filter=".filter-{{ $category->slug }}">{{ $category->name }}</li>
-                                @endforeach
-                              </ul>
+    .client-logo {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 15px;
+      height: 75px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      text-align: left;
+      transition: all 0.3s ease;
+    }
 
-                              <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
-                                @forelse($services as $service)
-                                  @php
-                                    $catSlug = $service->category->slug ?? 'uncategorized';
-                                    $imagePath = $service->feature_image ? asset($service->feature_image) : 'https://bootstrapmade.com/content/demo/Clarity/assets/img/portfolio/portfolio-7.webp';
-                                  @endphp
-                                  <div class="col-xl-4 col-lg-6 portfolio-item isotope-item filter-{{ $catSlug }}">
-                                    <div class="portfolio-wrapper">
-                                      <div class="portfolio-image">
-                                        <img src="{{ $imagePath }}"
-                                          alt="{{ $service->name }}" class="img-fluid" loading="lazy" style="width: 100%; height: 280px; object-fit: cover;">
-                                        <div class="portfolio-hover">
-                                          <div class="portfolio-actions">
-                                            <a href="{{ $imagePath }}"
-                                              class="glightbox action-btn preview-btn" title="Preview Image">
-                                              <i class="bi bi-eye"></i>
-                                            </a>
-                                            <a href="{{ route('services.details', $service->id) }}" class="action-btn details-btn" title="View Details">
-                                              <i class="bi bi-arrow-up-right"></i>
-                                            </a>
-                                          </div>
-                                        </div>
-                                      </div>
-                                      <div class="portfolio-content">
-                                        <div class="portfolio-meta">
-                                          <span class="project-type">{{ $service->category->name ?? 'Service' }}</span>
-                                        </div>
-                                        <h3><a href="{{ route('services.details', $service->id) }}" style="color: inherit;">{{ $service->name }}</a></h3>
-                                        <p>{{ $service->short_description ?? Str::limit(strip_tags($service->long_description), 100) }}</p>
+    .client-logo:hover {
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+      border-color: #d4af37;
+      transform: translateY(-3px);
+    }
 
-                                        @if($service->highlights->isNotEmpty())
-                                          <div class="portfolio-tech">
-                                            @foreach($service->highlights->take(3) as $highlight)
-                                              <span class="tech-badge">{{ $highlight->title }}</span>
-                                            @endforeach
-                                          </div>
-                                        @endif
-                                      </div>
-                                    </div>
-                                  </div>
-                                @empty
-                                  <div class="col-12 text-center">
-                                    <p>No services found.</p>
-                                  </div>
-                                @endforelse
-                              </div>
+    .client-logo img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 4px;
+    }
 
-                            </div>
+    .client-logo h6 {
+      margin: 0;
+      font-weight: 700;
+      color: #1a202c;
+      font-size: 12px;
+      line-height: 1.3;
+    }
 
-                            <div class="portfolio-cta text-center" data-aos="fade-up" data-aos-delay="400">
-                              <h4>Ready to get started?</h4>
-                              <p>Let's work together to bring your vision to life</p>
-                              <div class="cta-buttons">
-                                <a href="#contact" class="btn btn-primary">Start a Project</a>
-                                <a href="{{ route('services') }}" class="btn btn-outline">View All Services</a>
-                              </div>
-                            </div>
-                          </div>
+    .locations-section {
+      background: #fff;
+      padding: 80px 0;
+    }
 
-                        </section> -->
+    .location-card {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-right: 1px solid #ebebeb;
+      padding: 10px 20px;
+      flex: 1;
+    }
 
-  <!-- Selected Clients Section -->
-  <section class="clients section" style="padding: 60px 0;">
-    <div class="container" data-aos="fade-up">
-      <div class="section-title text-center mb-5">
-        <h2
-          style="font-size: 24px; text-transform: uppercase; letter-spacing: 1px; color: #fff; margin-bottom: 30px; position: relative;">
-          EXPERIENCE & ACCOUNTABILITY
-          <span style="display: block; width: 50px; height: 3px; background-color: #d4af37; margin: 15px auto 0;"></span>
-        </h2>
-        <p style="font-weight: 700; color: #d4af37; letter-spacing: 1px;">SELECTED CLIENTS</p>
+    @media (max-width: 768px) {
+      .location-card {
+        border-right: none;
+        border-bottom: 1px solid #ebebeb;
+        padding: 20px 0;
+      }
+    }
+
+    .location-card:last-child {
+      border-right: none;
+      border-bottom: none;
+    }
+
+    .location-icon {
+      color: #d4af37;
+      font-size: 24px;
+      margin-right: 15px;
+    }
+
+    .location-text h5 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #111;
+      margin: 0 0 2px 0;
+    }
+
+    .location-text p {
+      font-size: 12px;
+      color: #666;
+      margin: 0;
+    }
+
+    .cta-footer-new {
+      background: url('{{ asset('frontend/images/8.jpg') }}') no-repeat center/cover;
+      position: relative;
+      padding: 60px 0;
+      color: #fff;
+    }
+
+    .cta-footer-new::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 15, 20, 0.9);
+    }
+
+    .cta-footer-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      font-weight: 800;
+      padding: 10px 25px;
+      border-radius: 4px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      transition: all 0.3s;
+      margin-left: 15px;
+    }
+
+    .cta-btn-outline:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .cta-btn-outline i {
+      margin-right: 8px;
+    }
+  </style>
+
+  <section class="clients-new">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up" style="margin-bottom: 40px;">
+        <h2>TRUSTED BY <span>LEADING ORGANIZATIONS</span></h2>
+        <p>We are proud to work with a diverse range of clients in commercial, residential, construction and public sector
+          environments.</p>
       </div>
-      <div class="row justify-content-center align-items-center gy-4 text-center">
-        <div class="col-6 col-md-4 col-lg-2">
-          <h5 style="font-weight: 700; color: #e2e8f0; font-size: 16px;">Killam Apartment REIT</h5>
+      <div class="row g-3 justify-content-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-lg-2 col-md-4 col-6">
+          <div class="client-logo">
+            <img src="{{ asset('frontend/images/clients/killam.png') }}" alt="Killam Apartment REIT" loading="lazy">
+            <h6>Killam Apartment REIT</h6>
+          </div>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <h5 style="font-weight: 700; color: #e2e8f0; font-size: 16px;">Avenue Living</h5>
+        <div class="col-lg-2 col-md-4 col-6">
+          <div class="client-logo">
+            <img src="{{ asset('frontend/images/clients/avenue-living.png') }}" alt="Avenue Living" loading="lazy">
+            <h6>Avenue Living</h6>
+          </div>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <h5 style="font-weight: 700; color: #e2e8f0; font-size: 16px;">Bloom Investment Group</h5>
+        <div class="col-lg-2 col-md-4 col-6">
+          <div class="client-logo">
+            <img src="{{ asset('frontend/images/clients/bloom-investment.png') }}" alt="Bloom Investment Group"
+              loading="lazy">
+            <h6>Bloom Investment Group</h6>
+          </div>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <h5 style="font-weight: 700; color: #e2e8f0; font-size: 16px;">Mini Mall Storage</h5>
+        <div class="col-lg-2 col-md-4 col-6">
+          <div class="client-logo">
+            <img src="{{ asset('frontend/images/clients/mini-mall-storage.png') }}" alt="Mini Mall Storage"
+              loading="lazy">
+            <h6>Mini Mall Storage</h6>
+          </div>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <h5 style="font-weight: 700; color: #e2e8f0; font-size: 16px;">Emerald Hotel & Suites</h5>
+        <div class="col-lg-2 col-md-4 col-6">
+          <div class="client-logo">
+            <img src="{{ asset('frontend/images/clients/emerald-hotel.png') }}" alt="Emerald Hotel &amp; Suites"
+              loading="lazy">
+            <h6>Emerald Hotel &amp; Suites</h6>
+          </div>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <h5 style="font-weight: 700; color: #e2e8f0; font-size: 16px;">Strategic Group</h5>
+        <div class="col-lg-2 col-md-4 col-6">
+          <div class="client-logo">
+            <img src="{{ asset('frontend/images/clients/strategic-group.png') }}" alt="Strategic Group" loading="lazy">
+            <h6>Strategic Group</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="locations-section">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up" style="margin-bottom: 40px;">
+        <h2 style="font-size: 22px;">SECURITY SERVICES ACROSS <span>ALBERTA & BEYOND</span></h2>
+        <p>Proudly serving Calgary, Edmonton, Medicine Hat, Saskatoon and surrounding areas.</p>
+      </div>
+      <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-lg-12">
+          <div class="d-flex flex-wrap flex-column flex-md-row justify-content-between">
+            <div class="location-card">
+              <div class="location-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="location-text">
+                <h5>Calgary</h5>
+                <p>Our Home Base</p>
+              </div>
+            </div>
+            <div class="location-card">
+              <div class="location-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="location-text">
+                <h5>Edmonton</h5>
+                <p>Serving Northern Alberta</p>
+              </div>
+            </div>
+            <div class="location-card">
+              <div class="location-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="location-text">
+                <h5>Medicine Hat</h5>
+                <p>Supporting Southern Alberta</p>
+              </div>
+            </div>
+            <div class="location-card border-0">
+              <div class="location-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="location-text">
+                <h5>Saskatoon</h5>
+                <p>Extending Our Services</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-footer-new">
+    <div class="container cta-footer-content">
+      <div class="row align-items-center">
+        <div class="col-lg-7 mb-4 mb-lg-0">
+          <h2 style="font-size: 32px; font-weight: 800; color: #fff; margin-bottom: 10px; text-transform: uppercase;">
+            LET'S BUILD A SAFER TOMORROW
+          </h2>
+          <p style="color: #e2e8f0; font-size: 15px; margin-bottom: 25px;">
+            Contact us today for a customized security solution.
+          </p>
+          <div class="d-flex align-items-stretch flex-wrap gap-2">
+            <a href="{{ route('quote') }}" class="d-flex align-items-center justify-content-center cta-btn-outline"
+              style="margin-left: 0;">
+              REQUEST A QUOTE <i class="fa-solid fa-arrow-right" style="margin-left: 8px; margin-right: 0;"></i>
+            </a>
+            <div class="d-flex align-items-center cta-btn-outline" style="margin-left: 0;">
+              <i class="fa-solid fa-phone"></i>
+              <div class="ms-2">
+                <span style="display: block; font-size: 14px;">403.427.7773</span>
+                <span style="font-size: 9px; display:block; line-height:1; font-weight:normal;">24/7 SECURITY LINE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="d-flex justify-content-end gap-4 text-center">
+            <div>
+              <i class="fa-solid fa-users" style="color: #d4af37; font-size: 28px; margin-bottom: 8px;"></i>
+              <h6 style="color: #fff; font-size: 12px; font-weight: 800; margin: 0;">People</h6>
+              <span style="color: #a0aab2; font-size: 11px;">Protected</span>
+            </div>
+            <div>
+              <i class="fa-solid fa-building" style="color: #d4af37; font-size: 28px; margin-bottom: 8px;"></i>
+              <h6 style="color: #fff; font-size: 12px; font-weight: 800; margin: 0;">Properties</h6>
+              <span style="color: #a0aab2; font-size: 11px;">Secured</span>
+            </div>
+            <div>
+              <i class="fa-solid fa-city" style="color: #d4af37; font-size: 28px; margin-bottom: 8px;"></i>
+              <h6 style="color: #fff; font-size: 12px; font-weight: 800; margin: 0;">Communities</h6>
+              <span style="color: #a0aab2; font-size: 11px;">Stronger</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -410,68 +1106,146 @@
     </div>
   </section>
 
+  <style>
+    .why-us-new {
+      background: #fff;
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-header h2 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #111;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .section-header h2 span {
+      color: #d4af37;
+    }
+
+    .section-header p {
+      color: #666;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .why-card {
+      text-align: center;
+      padding: 30px 15px;
+      background: #fff;
+      border: 1px solid #f0f0f0;
+      border-radius: 8px;
+      height: 100%;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+      transition: all 0.3s;
+    }
+
+    .why-card:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      transform: translateY(-5px);
+    }
+
+    .why-card .icon-wrapper {
+      width: 60px;
+      height: 60px;
+      background: #fdf6e3;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .why-card .icon-wrapper i {
+      font-size: 24px;
+      color: #111;
+    }
+
+    .why-card h5 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+      margin: 0;
+    }
+  </style>
+
   <!-- Why Us Section -->
-  <section id="why-us" class="why-us section" style="padding: 60px 0;">
-
-    <div class="container section-title" data-aos="fade-up">
-      <div class="row align-items-center">
-        <div class="col-md-6 text-md-start">
-          <h2 style="font-size: 20px; color: #d4af37; text-transform: uppercase; margin-bottom: 0;">WHY ELITE GUARD</h2>
-        </div>
-        <div class="col-md-6 text-md-start mt-3 mt-md-0">
-          <h2 style="font-size: 20px; color: #fff; text-transform: uppercase; margin-bottom: 0;">YOUR PROPERTY. OUR
-            PRIORITY.</h2>
-        </div>
+  <section id="why-us" class="why-us-new">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <h2>WHY CHOOSE <span>ELITE GUARD INC.?</span></h2>
+        <p>More than security — a partner you can trust.</p>
       </div>
-    </div>
+      <div class="row g-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="col-lg-3 col-md-6">
+          <div class="why-card">
+            <div class="icon-wrapper"><i class="fa-solid fa-users"></i></div>
+            <h5>Trained Professionals</h5>
+            <p>Licensed, experienced and background-checked guards.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="why-card">
+            <div class="icon-wrapper"><i class="fa-solid fa-car"></i></div>
+            <h5>Dedicated Mobile Patrol Fleet</h5>
+            <p>Marked vehicles provide a visible presence and faster response across Calgary.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="why-card">
+            <div class="icon-wrapper"><i class="fa-solid fa-clock"></i></div>
+            <h5>24/7 Operations & Support</h5>
+            <p>Always available for emergencies, alarm response and client needs.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="why-card">
+            <div class="icon-wrapper"><i class="fa-solid fa-chart-simple"></i></div>
+            <h5>Technology Driven</h5>
+            <p>Real-time reporting, GPS tracking and digital records for complete transparency.</p>
+          </div>
+        </div>
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-      <div class="row gy-4 mt-2">
-        <div class="col-md-6">
-          <div
-            style="padding: 20px; border-left: 3px solid #d4af37; background: rgba(255,255,255,0.03); border-radius: 0 8px 8px 0; height: 100%;">
-            <h5 style="font-weight: 700; font-size: 16px; margin-bottom: 5px; color: #fff;">SITE-FOCUSED PLANS</h5>
-            <p style="font-size: 14px; color: #94a3b8; margin-bottom: 0;">Coverage shaped around your property and
-              priorities.</p>
+        <div class="col-lg-3 col-md-6">
+          <div class="why-card">
+            <div class="icon-wrapper"><i class="fa-solid fa-clipboard-list"></i></div>
+            <h5>Custom Security Plans</h5>
+            <p>Site-specific solutions tailored to your property, risks and objectives.</p>
           </div>
         </div>
-        <div class="col-md-6">
-          <div
-            style="padding: 20px; border-left: 3px solid #d4af37; background: rgba(255,255,255,0.03); border-radius: 0 8px 8px 0; height: 100%;">
-            <h5 style="font-weight: 700; font-size: 16px; margin-bottom: 5px; color: #fff;">CONNECTED OPERATIONS</h5>
-            <p style="font-size: 14px; color: #94a3b8; margin-bottom: 0;">App-based schedules, check-ins and site
-              information.</p>
+        <div class="col-lg-3 col-md-6">
+          <div class="why-card">
+            <div class="icon-wrapper"><i class="fa-solid fa-shield-halved"></i></div>
+            <h5>Fully Insured & WCB</h5>
+            <p>Your peace of mind is backed by comprehensive insurance and WCB coverage.</p>
           </div>
         </div>
-        <div class="col-md-6">
-          <div
-            style="padding: 20px; border-left: 3px solid #d4af37; background: rgba(255,255,255,0.03); border-radius: 0 8px 8px 0; height: 100%;">
-            <h5 style="font-weight: 700; font-size: 16px; margin-bottom: 5px; color: #fff;">VISIBLE PRESENCE</h5>
-            <p style="font-size: 14px; color: #94a3b8; margin-bottom: 0;">Uniformed guards and marked mobile patrol
-              vehicles.</p>
+        <div class="col-lg-3 col-md-6">
+          <div class="why-card">
+            <div class="icon-wrapper"><i class="fa-solid fa-location-dot"></i></div>
+            <h5>Local Management</h5>
+            <p>Calgary-based management with direct communication and responsive supervision.</p>
           </div>
         </div>
-        <div class="col-md-6">
-          <div
-            style="padding: 20px; border-left: 3px solid #d4af37; background: rgba(255,255,255,0.03); border-radius: 0 8px 8px 0; height: 100%;">
-            <h5 style="font-weight: 700; font-size: 16px; margin-bottom: 5px; color: #fff;">CLEAR RECORDS</h5>
-            <p style="font-size: 14px; color: #94a3b8; margin-bottom: 0;">NFC checkpoints, photos and digital reports.</p>
+        <div class="col-lg-3 col-md-6">
+          <div class="why-card">
+            <div class="icon-wrapper"><i class="fa-solid fa-handshake"></i></div>
+            <h5>Client-Focused Approach</h5>
+            <p>We build long-term relationships through reliable service, clear communication and accountability.</p>
           </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="container mt-5" data-aos="fade-up" data-aos-delay="200">
-      <div class="row text-center"
-        style="background-color: rgba(255,255,255,0.05); padding: 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
-        <div class="col-md-4">
-          <span style="font-weight: 600; font-size: 14px; color: #fff;">LICENSED SECURITY AGENCY</span>
-        </div>
-        <div class="col-md-4">
-          <span style="font-weight: 600; font-size: 14px; color: #fff;">LIABILITY INSURANCE</span>
-        </div>
-        <div class="col-md-4">
-          <span style="font-weight: 600; font-size: 14px; color: #fff;">WCB COVERAGE</span>
         </div>
       </div>
     </div>
@@ -489,32 +1263,32 @@
 
       <div class="testimonials-slider swiper init-swiper">
         <script type="application/json" class="swiper-config">
-                                {
-                                  "loop": true,
-                                  "speed": 600,
-                                  "autoplay": {
-                                    "delay": 4000
-                                  },
-                                  "slidesPerView": 1,
-                                  "centeredSlides": true,
-                                  "spaceBetween": 20,
-                                  "pagination": {
-                                    "el": ".swiper-pagination",
-                                    "type": "bullets",
-                                    "clickable": true
-                                  },
-                                  "breakpoints": {
-                                    "768": {
-                                      "slidesPerView": 1.5,
-                                      "spaceBetween": 30
-                                    },
-                                    "1200": {
-                                      "slidesPerView": 3,
-                                      "spaceBetween": 40
-                                    }
-                                  }
-                                }
-                              </script>
+                                                                        {
+                                                                          "loop": true,
+                                                                          "speed": 600,
+                                                                          "autoplay": {
+                                                                            "delay": 4000
+                                                                          },
+                                                                          "slidesPerView": 1,
+                                                                          "centeredSlides": true,
+                                                                          "spaceBetween": 20,
+                                                                          "pagination": {
+                                                                            "el": ".swiper-pagination",
+                                                                            "type": "bullets",
+                                                                            "clickable": true
+                                                                          },
+                                                                          "breakpoints": {
+                                                                            "768": {
+                                                                              "slidesPerView": 1.5,
+                                                                              "spaceBetween": 30
+                                                                            },
+                                                                            "1200": {
+                                                                              "slidesPerView": 3,
+                                                                              "spaceBetween": 40
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      </script>
         <div class="swiper-wrapper">
           <!-- Testimonial 5: Access Control & Monitoring -->
           <div class="swiper-slide">
@@ -730,259 +1504,161 @@
   </section><!-- /Testimonials Section -->
 
   <!-- Team Section -->
-  <section id="team" class="team section">
+  <!-- <section id="team" class="team section">
 
-    <!-- Section Title -->
-    <!-- <div class="container section-title" data-aos="fade-up">
-                            <h2>Team</h2>
-                            <p>Meet the dedicated security professionals guiding our training, patrol, and response operations across Alberta.</p>
-                          </div> -->
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+              <div class="row mt-5">
+                <div class="col-12">
+                  <div class="team-carousel-wrapper" data-aos="fade-up" data-aos-delay="200">
+                    <h4 class="carousel-title">Leadership Team</h4>
+                    <p style="text-align: center;">Meet the dedicated security professionals guiding our training, patrol, and
+                      response operations across Alberta.</p>
 
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-      <!-- <div class="row g-4">
-
-                              <div class="col-lg-6">
-                                <div class="team-intro" data-aos="fade-right" data-aos-delay="150">
-                                  <div class="intro-content">
-                                    <h3>Meet Our Security Leadership</h3>
-                                    <p>Elite Guard is managed by experienced law enforcement veterans and corporate security specialists committed to your protection.</p>
-                                    <div class="stats-row">
-                                      <div class="stat-item">
-                                        <span class="stat-number">120+</span>
-                                        <span class="stat-label">Licensed Guards</span>
-                                      </div>
-                                      <div class="stat-item">
-                                        <span class="stat-number">4</span>
-                                        <span class="stat-label">Core Services</span>
-                                      </div>
-                                      <div class="stat-item">
-                                        <span class="stat-number">24/7</span>
-                                        <span class="stat-label">Dispatch Support</span>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
+                    <div class="leadership-slider swiper init-swiper">
+                      <script type="application/json" class="swiper-config">
+                                                  {
+                                                    "loop": true,
+                                                    "speed": 600,
+                                                    "autoplay": {
+                                                      "delay": 4000
+                                                    },
+                                                    "slidesPerView": 1,
+                                                    "spaceBetween": 0,
+                                                    "pagination": {
+                                                      "el": ".swiper-pagination",
+                                                      "clickable": true
+                                                    },
+                                                    "breakpoints": {
+                                                      "768": {
+                                                        "slidesPerView": 2
+                                                      },
+                                                      "1024": {
+                                                        "slidesPerView": 3
+                                                      }
+                                                    }
+                                                  }
+                                                </script>
+                      <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                          <div class="leader-card">
+                            <div class="leader-image">
+                              <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-f-14.webp"
+                                alt="Leader">
+                            </div>
+                            <div class="leader-info">
+                              <h5>Jennifer Walsh</h5>
+                              <span class="position">Chief Executive Officer & Founder</span>
+                              <p>With over 20 years in law enforcement and private security management, Jennifer leads Elite Guard
+                                Inc. with a mission to deliver elite protection services across Alberta.</p>
+                              <div class="leader-contact">
+                                <a href="#" class="contact-btn">
+                                  <i class="bi bi-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-btn">
+                                  <i class="bi bi-linkedin"></i>
+                                </a>
                               </div>
+                            </div>
+                          </div>
+                        </div>
 
-                              <div class="col-lg-6">
-                                <div class="team-grid" data-aos="fade-left" data-aos-delay="200">
-                                  <div class="member-hexagon" data-aos="zoom-in" data-aos-delay="250">
-                                    <div class="hexagon-inner">
-                                      <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-f-3.webp"
-                                        alt="Team member">
-                                      <div class="member-overlay">
-                                        <h5>Sarah Chen</h5>
-                                        <span>Operations Coordinator</span>
-                                        <div class="social-icons">
-                                          <a href="#"><i class="bi bi-linkedin"></i></a>
-                                          <a href="#"><i class="bi bi-twitter"></i></a>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-
-                                  <div class="member-hexagon" data-aos="zoom-in" data-aos-delay="300">
-                                    <div class="hexagon-inner">
-                                      <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-m-4.webp"
-                                        alt="Team member">
-                                      <div class="member-overlay">
-                                        <h5>Marcus Johnson</h5>
-                                        <span>Patrol Supervisor</span>
-                                        <div class="social-icons">
-                                          <a href="#"><i class="bi bi-github"></i></a>
-                                          <a href="#"><i class="bi bi-linkedin"></i></a>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-
-                                  <div class="member-hexagon" data-aos="zoom-in" data-aos-delay="350">
-                                    <div class="hexagon-inner">
-                                      <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-f-8.webp"
-                                        alt="Team member">
-                                      <div class="member-overlay">
-                                        <h5>Emma Rodriguez</h5>
-                                        <span>HR & Compliance</span>
-                                        <div class="social-icons">
-                                          <a href="#"><i class="bi bi-instagram"></i></a>
-                                          <a href="#"><i class="bi bi-dribbble"></i></a>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-
-                                  <div class="member-hexagon" data-aos="zoom-in" data-aos-delay="400">
-                                    <div class="hexagon-inner">
-                                      <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-m-6.webp"
-                                        alt="Team member">
-                                      <div class="member-overlay">
-                                        <h5>David Kim</h5>
-                                        <span>Tactical Advisor</span>
-                                        <div class="social-icons">
-                                          <a href="#"><i class="bi bi-behance"></i></a>
-                                          <a href="#"><i class="bi bi-linkedin"></i></a>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
+                        <div class="swiper-slide">
+                          <div class="leader-card">
+                            <div class="leader-image">
+                              <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-m-13.webp"
+                                alt="Leader">
+                            </div>
+                            <div class="leader-info">
+                              <h5>Robert Martinez</h5>
+                              <span class="position">Director of Operations & Tactical Lead</span>
+                              <p>Robert oversees our field guard operations, quality compliance, and tactical response strategies,
+                                ensuring all deployed officers meet strict SSIA regulations.</p>
+                              <div class="leader-contact">
+                                <a href="#" class="contact-btn">
+                                  <i class="bi bi-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-btn">
+                                  <i class="bi bi-github"></i>
+                                </a>
                               </div>
+                            </div>
+                          </div>
+                        </div>
 
-                            </div> -->
+                        <div class="swiper-slide">
+                          <div class="leader-card">
+                            <div class="leader-image">
+                              <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-f-5.webp"
+                                alt="Leader">
+                            </div>
+                            <div class="leader-info">
+                              <h5>Lisa Thompson</h5>
+                              <span class="position">Head of Client Relations & Risk Assessment</span>
+                              <p>Lisa acts as the primary contact for our corporate and industrial clients, conducting thorough
+                                security audits and tailoring customized guard schedules.</p>
+                              <div class="leader-contact">
+                                <a href="#" class="contact-btn">
+                                  <i class="bi bi-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-btn">
+                                  <i class="bi bi-twitter"></i>
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
 
-      <div class="row mt-5">
-        <div class="col-12">
-          <div class="team-carousel-wrapper" data-aos="fade-up" data-aos-delay="200">
-            <h4 class="carousel-title">Leadership Team</h4>
-            <p style="text-align: center;">Meet the dedicated security professionals guiding our training, patrol, and
-              response operations across Alberta.</p>
-
-            <div class="leadership-slider swiper init-swiper">
-              <script type="application/json" class="swiper-config">
-                                      {
-                                        "loop": true,
-                                        "speed": 600,
-                                        "autoplay": {
-                                          "delay": 4000
-                                        },
-                                        "slidesPerView": 1,
-                                        "spaceBetween": 0,
-                                        "pagination": {
-                                          "el": ".swiper-pagination",
-                                          "clickable": true
-                                        },
-                                        "breakpoints": {
-                                          "768": {
-                                            "slidesPerView": 2
-                                          },
-                                          "1024": {
-                                            "slidesPerView": 3
-                                          }
-                                        }
-                                      }
-                                    </script>
-              <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                  <div class="leader-card">
-                    <div class="leader-image">
-                      <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-f-14.webp"
-                        alt="Leader">
-                    </div>
-                    <div class="leader-info">
-                      <h5>Jennifer Walsh</h5>
-                      <span class="position">Chief Executive Officer & Founder</span>
-                      <p>With over 20 years in law enforcement and private security management, Jennifer leads Elite Guard
-                        Inc. with a mission to deliver elite protection services across Alberta.</p>
-                      <div class="leader-contact">
-                        <a href="#" class="contact-btn">
-                          <i class="bi bi-envelope"></i>
-                        </a>
-                        <a href="#" class="contact-btn">
-                          <i class="bi bi-linkedin"></i>
-                        </a>
+                        <div class="swiper-slide">
+                          <div class="leader-card">
+                            <div class="leader-image">
+                              <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-m-9.webp"
+                                alt="Leader">
+                            </div>
+                            <div class="leader-info">
+                              <h5>Alex Garcia</h5>
+                              <span class="position">Field Supervisor & Guard Training Coordinator</span>
+                              <p>Alex directs our recruit background checks, field officer inspections, and continuous emergency
+                                response drills to keep our teams fully prepared.</p>
+                              <div class="leader-contact">
+                                <a href="#" class="contact-btn">
+                                  <i class="bi bi-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-btn">
+                                  <i class="bi bi-instagram"></i>
+                                </a>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
                       </div>
+                      <div class="swiper-pagination"></div>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                <div class="swiper-slide">
-                  <div class="leader-card">
-                    <div class="leader-image">
-                      <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-m-13.webp"
-                        alt="Leader">
+              <div class="row mt-4">
+                <div class="col-lg-8 offset-lg-2">
+                  <div class="join-team-cta" data-aos="fade-up" data-aos-delay="300">
+                    <div class="cta-icon">
+                      <i class="bi bi-rocket-takeoff"></i>
                     </div>
-                    <div class="leader-info">
-                      <h5>Robert Martinez</h5>
-                      <span class="position">Director of Operations & Tactical Lead</span>
-                      <p>Robert oversees our field guard operations, quality compliance, and tactical response strategies,
-                        ensuring all deployed officers meet strict SSIA regulations.</p>
-                      <div class="leader-contact">
-                        <a href="#" class="contact-btn">
-                          <i class="bi bi-envelope"></i>
-                        </a>
-                        <a href="#" class="contact-btn">
-                          <i class="bi bi-github"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="swiper-slide">
-                  <div class="leader-card">
-                    <div class="leader-image">
-                      <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-f-5.webp"
-                        alt="Leader">
-                    </div>
-                    <div class="leader-info">
-                      <h5>Lisa Thompson</h5>
-                      <span class="position">Head of Client Relations & Risk Assessment</span>
-                      <p>Lisa acts as the primary contact for our corporate and industrial clients, conducting thorough
-                        security audits and tailoring customized guard schedules.</p>
-                      <div class="leader-contact">
-                        <a href="#" class="contact-btn">
-                          <i class="bi bi-envelope"></i>
-                        </a>
-                        <a href="#" class="contact-btn">
-                          <i class="bi bi-twitter"></i>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="swiper-slide">
-                  <div class="leader-card">
-                    <div class="leader-image">
-                      <img src="https://bootstrapmade.com/content/demo/Clarity/assets/img/person/person-m-9.webp"
-                        alt="Leader">
-                    </div>
-                    <div class="leader-info">
-                      <h5>Alex Garcia</h5>
-                      <span class="position">Field Supervisor & Guard Training Coordinator</span>
-                      <p>Alex directs our recruit background checks, field officer inspections, and continuous emergency
-                        response drills to keep our teams fully prepared.</p>
-                      <div class="leader-contact">
-                        <a href="#" class="contact-btn">
-                          <i class="bi bi-envelope"></i>
-                        </a>
-                        <a href="#" class="contact-btn">
-                          <i class="bi bi-instagram"></i>
-                        </a>
+                    <div class="cta-content">
+                      <h4>Ready to Join Our Mission?</h4>
+                      <p>We are always looking for talented and motivated individuals to join our team. If you are interested in a
+                        rewarding career in the security industry, we would love to hear from you.</p>
+                      <div class="cta-actions">
+                        <a href="{{ route('home') }}#contact" class="btn btn-primary">Contact Us</a>
+                        <a href="{{ route('home') }}#services" class="btn btn-outline">Our Services</a>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="swiper-pagination"></div>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <div class="row mt-4">
-        <div class="col-lg-8 offset-lg-2">
-          <div class="join-team-cta" data-aos="fade-up" data-aos-delay="300">
-            <div class="cta-icon">
-              <i class="bi bi-rocket-takeoff"></i>
             </div>
-            <div class="cta-content">
-              <h4>Ready to Join Our Mission?</h4>
-              <p>We are always looking for talented and motivated individuals to join our team. If you are interested in a
-                rewarding career in the security industry, we would love to hear from you.</p>
-              <div class="cta-actions">
-                <a href="{{ route('home') }}#contact" class="btn btn-primary">Contact Us</a>
-                <a href="{{ route('home') }}#services" class="btn btn-outline">Our Services</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
-    </div>
-
-  </section><!-- /Team Section -->
+          </section> -->
 
   <!-- Contact Section -->
   <section id="contact" class="contact section">
@@ -1071,7 +1747,8 @@
                 </div>
                 <div class="card-content">
                   <h5>Visit Our Office</h5>
-                  <p><a href="https://maps.app.goo.gl/HchLa4W9ooqHE58w8?g_st=iwb" target="_blank" style="color: inherit; text-decoration: none;">3961 52 Ave NE #2104, Calgary, AB T3J 0J7</a></p>
+                  <p><a href="https://maps.app.goo.gl/HchLa4W9ooqHE58w8?g_st=iwb" target="_blank"
+                      style="color: inherit; text-decoration: none;">3961 52 Ave NE #2104, Calgary, AB T3J 0J7</a></p>
                   <span class="response-time">Open Monday - Friday</span>
                 </div>
               </div>
@@ -1096,7 +1773,8 @@
               <div class="social-connect">
                 <h6>Connect With Us</h6>
                 <div class="social-links">
-                  <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+                  <a href="https://www.linkedin.com/company/elite-guard-inc" class="social-link"><i
+                      class="bi bi-linkedin"></i></a>
                   <a href="#" class="social-link"><i class="bi bi-twitter-x"></i></a>
                   <a href="#" class="social-link"><i class="bi bi-github"></i></a>
                   <a href="#" class="social-link"><i class="bi bi-discord"></i></a>
@@ -1109,62 +1787,64 @@
     </div>
   </section><!-- /Contact Section -->
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      $('#contactForm').on('submit', function (e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
+  @push('scripts')
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        $('#contactForm').on('submit', function (e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
 
-        let form = $(this);
-        let submitBtn = form.find('.submit-btn');
-        let submitBtnText = submitBtn.find('span');
-        let submitIcon = submitBtn.find('i');
-        let formData = form.serialize();
+          let form = $(this);
+          let submitBtn = form.find('.submit-btn');
+          let submitBtnText = submitBtn.find('span');
+          let submitIcon = submitBtn.find('i');
+          let formData = form.serialize();
 
-        submitBtn.prop('disabled', true);
-        submitBtnText.text('Sending...');
-        if (submitIcon.length) {
-          submitIcon.attr('class', 'fa-solid fa-spinner fa-spin ms-2');
-        }
-
-        $.ajax({
-          url: form.attr('action'),
-          type: 'POST',
-          data: formData,
-          success: function (response) {
-            Swal.fire({
-              icon: 'success',
-              title: 'Success!',
-              text: response.message,
-              confirmButtonColor: '#34A853'
-            });
-            form[0].reset();
-            submitBtn.prop('disabled', false);
-            submitBtnText.text('Send Message');
-            if (submitIcon.length) {
-              submitIcon.attr('class', 'bi bi-send-fill');
-            }
-          },
-          error: function (xhr) {
-            let errorMessage = 'Something went wrong. Please try again.';
-            if (xhr.responseJSON && xhr.responseJSON.message) {
-              errorMessage = xhr.responseJSON.message;
-            }
-
-            Swal.fire({
-              icon: 'error',
-              title: 'Oops...',
-              text: errorMessage,
-              confirmButtonColor: '#d33'
-            });
-            submitBtn.prop('disabled', false);
-            submitBtnText.text('Send Message');
-            if (submitIcon.length) {
-              submitIcon.attr('class', 'bi bi-send-fill');
-            }
+          submitBtn.prop('disabled', true);
+          submitBtnText.text('Sending...');
+          if (submitIcon.length) {
+            submitIcon.attr('class', 'fa-solid fa-spinner fa-spin ms-2');
           }
+
+          $.ajax({
+            url: form.attr('action'),
+            type: 'POST',
+            data: formData,
+            success: function (response) {
+              Swal.fire({
+                icon: 'success',
+                title: 'Success!',
+                text: response.message,
+                confirmButtonColor: '#34A853'
+              });
+              form[0].reset();
+              submitBtn.prop('disabled', false);
+              submitBtnText.text('Send Message');
+              if (submitIcon.length) {
+                submitIcon.attr('class', 'bi bi-send-fill');
+              }
+            },
+            error: function (xhr) {
+              let errorMessage = 'Something went wrong. Please try again.';
+              if (xhr.responseJSON && xhr.responseJSON.message) {
+                errorMessage = xhr.responseJSON.message;
+              }
+
+              Swal.fire({
+                icon: 'error',
+                title: 'Oops...',
+                text: errorMessage,
+                confirmButtonColor: '#d33'
+              });
+              submitBtn.prop('disabled', false);
+              submitBtnText.text('Send Message');
+              if (submitIcon.length) {
+                submitIcon.attr('class', 'bi bi-send-fill');
+              }
+            }
+          });
         });
       });
-    });
-  </script>
+    </script>
+  @endpush
 @endsection

@@ -4,68 +4,145 @@
 
 @section('content')
 <style>
-    /* Breadcrumb Premium Overrides */
+    /* Breadcrumb Premium Overrides - Left Aligned Hero */
     .rts__breadcrumb__area {
         padding: 0;
         margin: 0;
     }
+
     .rts__breadcrumb__content {
         position: relative;
         overflow: hidden;
         z-index: 1;
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
-        padding: 100px 0 !important;
-        text-align: center;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        padding: 70px 50px !important;
+        text-align: left;
         border-radius: 20px;
         margin-top: 30px;
         margin-bottom: 50px;
         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
     }
+
     .rts__breadcrumb__content::before {
         content: "";
         position: absolute;
         inset: 0;
-        background: transparent !important;
+        background: linear-gradient(90deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.75) 100%) !important;
         z-index: 1;
+        border-radius: inherit;
     }
-    .rts__breadcrumb__content .list {
+
+    .hero-top-title {
+        color: #d4af37;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-title-main {
+        color: #ffffff;
+        font-size: 55px;
+        font-weight: 800;
+        margin: 0;
+        line-height: 1.1;
+        position: relative;
+        z-index: 2;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-title-main span {
+        color: #d4af37;
+    }
+
+    .hero-divider {
+        width: 60px;
+        height: 3px;
+        background-color: #d4af37;
+        margin: 25px 0;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-desc {
+        color: #ffffff;
+        font-size: 16px;
+        line-height: 1.6;
+        max-width: 100%;
+        margin-bottom: 35px;
+        position: relative;
+        z-index: 2;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-features {
         display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-top: 30px;
+        position: relative;
+        z-index: 2;
+        flex-wrap: wrap;
+    }
+
+    .hero-feature-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .hero-feature-icon {
+        color: #111;
+        background-color: #d4af37;
+        font-size: 20px;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
         justify-content: center;
-        align-items: center;
-        list-style: none !important;
-        padding: 0 !important;
-        margin: 0 0 15px 0 !important;
-        gap: 12px;
-        position: relative;
-        z-index: 2;
     }
-    .rts__breadcrumb__content .list li {
+
+    .hero-feature-text {
         display: flex;
-        align-items: center;
-        color: rgba(255, 255, 255, 0.8) !important;
-        font-size: 15px;
-        font-weight: 500;
+        flex-direction: column;
     }
-    .rts__breadcrumb__content .list li a {
-        color: #ffffff !important;
-        text-decoration: none !important;
-        transition: color 0.3s;
+
+    .hero-feature-text .ft-title {
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 2px;
     }
-    .rts__breadcrumb__content .list li a:hover {
-        color: #34A853 !important;
+
+    .hero-feature-text .ft-desc {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 12px;
     }
-    .rts__breadcrumb__content .list li i {
-        font-size: 11px;
-        color: rgba(255, 255, 255, 0.5);
+
+    .hero-feature-divider {
+        width: 1px;
+        height: 40px;
+        background-color: rgba(255, 255, 255, 0.15);
     }
-    .rts__breadcrumb__content .title {
-        color: #ffffff !important;
-        font-size: 42px !important;
-        font-weight: 800 !important;
-        margin: 0 !important;
-        position: relative;
-        z-index: 2;
-        text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+
+    @media (max-width: 768px) {
+        .hero-title-main {
+            font-size: 35px;
+        }
+        .rts__breadcrumb__content {
+            padding: 60px 30px !important;
+        }
+        .hero-feature-divider {
+            display: none;
+        }
     }
 
     /* Content Title overrides */
@@ -153,17 +230,59 @@
     }
 </style>
 <!-- rts breadcrumb area start -->
-<section class="rts__breadcrumb__area ">
+<section class="rts__breadcrumb__area">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                <div class="rts__breadcrumb__content" data-bg-src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&amp;fit=crop&amp;w=1600&amp;q=85">
-                    <ul class="list">
-                        <li><a href="{{ route('home') }}">Home</a></li>
-                        <li><i class="fa-solid fa-chevron-right"></i></li>
-                        <li>Request a Quote</li>
-                    </ul>
-                    <h2 class="title rts-text-anime">Request a Service Quote</h2>
+                <div class="rts__breadcrumb__content" style="background-image: url('{{ asset('frontend/images/29.jpg') }}');">
+                    
+                    <div class="hero-top-title" data-aos="fade-up">REQUEST A QUOTE</div>
+                    
+                    <h1 class="hero-title-main rts-text-anime">
+                        CUSTOM SECURITY SOLUTIONS
+                        <span>FOR YOUR PEACE OF MIND</span>
+                    </h1>
+                    
+                    <div class="hero-divider" data-aos="fade-up" data-aos-delay="50"></div>
+                    
+                    <p class="hero-desc" data-aos="fade-up" data-aos-delay="100">
+                        Contact us today to receive a personalized quote tailored to your specific security requirements.
+                    </p>
+
+                    <div class="hero-features" data-aos="fade-up" data-aos-delay="200">
+                        <div class="hero-feature-item">
+                            <div class="hero-feature-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                            <div class="hero-feature-text">
+                                <span class="ft-title">FREE</span>
+                                <span class="ft-desc">No Obligation Quote</span>
+                            </div>
+                        </div>
+                        <div class="hero-feature-divider d-none d-md-block"></div>
+                        <div class="hero-feature-item">
+                            <div class="hero-feature-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                            <div class="hero-feature-text">
+                                <span class="ft-title">FAST</span>
+                                <span class="ft-desc">Quick Turnaround</span>
+                            </div>
+                        </div>
+                        <div class="hero-feature-divider d-none d-md-block"></div>
+                        <div class="hero-feature-item">
+                            <div class="hero-feature-icon"><i class="fa-solid fa-sliders"></i></div>
+                            <div class="hero-feature-text">
+                                <span class="ft-title">CUSTOM</span>
+                                <span class="ft-desc">Tailored Solutions</span>
+                            </div>
+                        </div>
+                        <div class="hero-feature-divider d-none d-md-block"></div>
+                        <div class="hero-feature-item">
+                            <div class="hero-feature-icon"><i class="fa-solid fa-tags"></i></div>
+                            <div class="hero-feature-text">
+                                <span class="ft-title">COMPETITIVE</span>
+                                <span class="ft-desc">Fair Pricing</span>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>

@@ -6,6 +6,7 @@ use App\Models\Contact;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ContactSubmissionMail;
+use Illuminate\Support\Facades\Log;
 
 class ContactController extends Controller
 {
@@ -36,12 +37,10 @@ class ContactController extends Controller
             'message' => $validated['message'],
         ]);
 
-        // Send email to admin@diamondlandscapes
         try {
-            // Mail::to('admin@diamondlandscapes')->send(new ContactSubmissionMail($contact));
+            Mail::to('services@eliteguardinc.ca')->send(new ContactSubmissionMail($contact));
         } catch (\Exception $e) {
-            // Log the error or handle it as needed
-            \Log::error('Mail sending failed: ' . $e->getMessage());
+            Log::error('Contact notification email failed: ' . $e->getMessage());
         }
 
         if ($request->expectsJson() || $request->ajax()) {
